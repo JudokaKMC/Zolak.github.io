@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Родителям - Дворец Детей и Молодежи "Золак"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #777;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: var(--light);
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+        }
+
+        /* Навигация */
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .facebook {
+            background-color: #3b5998;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .vk {
+            background-color: #4c75a3;
+        }
+
+        .youtube {
+            background-color: #c4302b;
+        }
+
+        .telegram {
+            background-color: #0088cc;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            transition: var(--transition);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: white;
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu ul {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--secondary);
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/></svg>') center/cover no-repeat;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Основной контент страницы */
+        main {
+            padding: 60px 0;
+        }
+
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .parents-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .parents-intro h2 {
+            color: var(--primary);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .parents-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .parents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .parent-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .parent-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .parent-icon {
+            height: 120px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 2.5rem;
+        }
+
+        .parent-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .parent-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .parent-content p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+
+        .parent-btn {
+            align-self: flex-start;
+            margin-top: auto;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+        }
+
+        /* Дополнительные разделы */
+        .additional-sections {
+            margin-top: 60px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .logo-section {
+                justify-content: center;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-info p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-menu,
+            .social-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .parents-grid,
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .additional-sections {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .parent-card,
+            .info-card {
+                margin-bottom: 20px;
+            }
+
+            .parent-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="logo.png" alt="Логотип Дворца Детей и Молодежи Золак" class="logo">
+                    <div class="logo-text">
+                        <h1>Дворец Детей и Молодежи "Золак"</h1>
+                        <p>г. Минск, пр-т Партизанский, 146</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="one-window.html">Одно окно</a></li>
+                    <li><a href="about.html">Об учреждении</a></li>
+                    <li><a href="life.html">Жизнь учреждения</a></li>
+                    <li><a href="students.html">Обучающимся</a></li>
+                    <li><a href="parents.html" class="active">Родителям</a></li>
+                    <li><a href="teachers.html">Педагогам</a></li>
+                    <li><a href="services.html">Сервисы</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="one-window.html">Одно окно</a></li>
+            <li><a href="about.html">Об учреждении</a></li>
+            <li><a href="life.html">Жизнь учреждения</a></li>
+            <li><a href="students.html">Обучающимся</a></li>
+            <li><a href="parents.html">Родителям</a></li>
+            <li><a href="teachers.html">Педагогам</a></li>
+            <li><a href="services.html">Сервисы</a></li>
+        </ul>
+    </div>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Родителям</h2>
+            <p>Важная информация для родителей учащихся Дворца детей и молодежи "Золак"</p>
+        </div>
+    </section>
+
+    <!-- Основной контент страницы -->
+    <main>
+        <div class="container">
+            <section class="page-content">
+                <div class="parents-intro">
+                    <h2>Важная информация</h2>
+                    <p>Здесь собрана вся необходимая информация для родителей наших учащихся</p>
+                </div>
+
+                <div class="parents-grid">
+                    <!-- Попечительский совет -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Попечительский совет</h3>
+                            <p>Информация о деятельности попечительского совета и его составе</p>
+                            <a href="trustees-council.html" class="btn parent-btn">Подробнее</a>
+                        </div>
+                    </div>
+
+                    <!-- Объединения по интересам -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Объединения по интересам</h3>
+                            <p>Кружки, секции и творческие объединения для детей и молодежи</p>
+                            <a href="interest-groups.html" class="btn parent-btn">Посмотреть</a>
+                        </div>
+                    </div>
+
+                    <!-- Запись на объединения на 2025/2026 -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Запись на объединения на 2025/2026</h3>
+                            <p>Регистрация и запись в кружки и секции на следующий учебный год</p>
+                            <a href="enrollment-2025.html" class="btn parent-btn">Записаться</a>
+                        </div>
+                    </div>
+
+                    <!-- Доп. образование для детей особой заботы -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Доп. образование для детей особой заботы</h3>
+                            <p>Специализированные программы и условия для детей с особыми потребностями</p>
+                            <a href="special-education.html" class="btn parent-btn">Узнать больше</a>
+                        </div>
+                    </div>
+
+                    <!-- Выборы глазами детей -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-vote-yea"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Выборы глазами детей</h3>
+                            <p>Образовательные проекты и мероприятия по избирательному праву</p>
+                            <a href="elections-children.html" class="btn parent-btn">Подробнее</a>
+                        </div>
+                    </div>
+
+                    <!-- Обучение взрослых -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Обучение взрослых</h3>
+                            <p>Образовательные программы и курсы для родителей и взрослых</p>
+                            <a href="adult-education.html" class="btn parent-btn">Узнать больше</a>
+                        </div>
+                    </div>
+
+                    <!-- Правовой уголок -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Правовой уголок</h3>
+                            <p>Правовая информация, консультации и полезные материалы</p>
+                            <a href="legal-corner.html" class="btn parent-btn">Перейти</a>
+                        </div>
+                    </div>
+
+                    <!-- Творчество детей -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Творчество детей</h3>
+                            <p>Выставки, конкурсы и галерея творческих работ учащихся</p>
+                            <a href="children-creativity.html" class="btn parent-btn">Посмотреть</a>
+                        </div>
+                    </div>
+
+                    <!-- Безопасность личных финансов -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Безопасность личных финансов</h3>
+                            <p>Финансовая грамотность и безопасное обращение с деньгами</p>
+                            <a href="financial-safety.html" class="btn parent-btn">Узнать больше</a>
+                        </div>
+                    </div>
+
+                    <!-- Безопасность на дорогах -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-traffic-light"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Безопасность на дорогах</h3>
+                            <p>Правила дорожного движения и безопасное поведение на дороге</p>
+                            <a href="road-safety.html" class="btn parent-btn">Подробнее</a>
+                        </div>
+                    </div>
+
+                    <!-- Безопасность зимой -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Безопасность зимой</h3>
+                            <p>Правила безопасности в зимний период и на льду</p>
+                            <a href="winter-safety.html" class="btn parent-btn">Узнать больше</a>
+                        </div>
+                    </div>
+
+                    <!-- Пропускной режим -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Пропускной режим</h3>
+                            <p>Правила посещения и пропускная система в учреждении</p>
+                            <a href="access-control.html" class="btn parent-btn">Подробнее</a>
+                        </div>
+                    </div>
+
+                    <!-- МЧС информирует -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>МЧС информирует</h3>
+                            <p>Важная информация от Министерства по чрезвычайным ситуациям</p>
+                            <a href="emergency-ministry.html" class="btn parent-btn">Читать</a>
+                        </div>
+                    </div>
+
+                    <!-- Важные документы -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Важные документы</h3>
+                            <p>Нормативные документы, положения и регламенты для учащихся</p>
+                            <a href="important-documents.html" class="btn parent-btn">Ознакомиться</a>
+                        </div>
+                    </div>
+
+                    <!-- Здоровье -->
+                    <div class="parent-card">
+                        <div class="parent-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="parent-content">
+                            <h3>Здоровье</h3>
+                            <p>Советы по здоровому образу жизни, профилактике заболеваний</p>
+                            <a href="health.html" class="btn parent-btn">Узнать больше</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительные разделы -->
+                <div class="additional-sections">
+                    <h3 class="section-title">Полезная информация для родителей</h3>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h4><i class="fas fa-calendar-alt"></i> Расписание занятий</h4>
+                            <p>Актуальное расписание кружков, секций и мероприятий для ваших детей</p>
+                            <a href="schedule.html" class="btn parent-btn">Посмотреть</a>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-comments"></i> Консультации психолога</h4>
+                            <p>Профессиональные консультации по вопросам воспитания и развития детей</p>
+                            <a href="psychologist.html" class="btn parent-btn">Записаться</a>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-file-invoice-dollar"></i> Платные услуги</h4>
+                            <p>Информация о платных образовательных услугах и порядке их предоставления</p>
+                            <a href="paid-services.html" class="btn parent-btn">Подробнее</a>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h4>
+                            <p>Ответы на самые популярные вопросы от родителей наших учащихся</p>
+                            <a href="faq.html" class="btn parent-btn">Перейти</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Минск, пр-т Партизанский, 146</p>
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="one-window.html">Одно окно</a></li>
+                        <li><a href="about.html">Об учреждении</a></li>
+                        <li><a href="life.html">Жизнь учреждения</a></li>
+                        <li><a href="parents.html">Родителям</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links-footer">
+                        <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Дворец Детей и Молодежи "Золак". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const body = document.body;
+
+            // Открытие/закрытие мобильного меню
+            hamburger.addEventListener('click', function () {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                body.classList.toggle('no-scroll');
+            });
+
+            // Закрытие меню при клике на ссылку
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                });
+            });
+
+            // Закрытие меню при клике вне его области
+            document.addEventListener('click', function (e) {
+                if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                }
+            });
+
+            // Анимация появления элементов при скролле
+            const animateOnScroll = function () {
+                const elements = document.querySelectorAll('.parent-card, .info-card');
+
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // Установка начального состояния для анимации
+            const parentCards = document.querySelectorAll('.parent-card');
+            const infoCards = document.querySelectorAll('.info-card');
+
+            parentCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+
+            infoCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+
+            // Запуск анимации при загрузке и скролле
+            window.addEventListener('load', animateOnScroll);
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+
+</html>

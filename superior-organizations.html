@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вышестоящие организации | Дворец Детей и Молодежи "Золак"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #777;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: var(--light);
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+        }
+
+        /* Навигация */
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .facebook {
+            background-color: #3b5998;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .vk {
+            background-color: #4c75a3;
+        }
+
+        .youtube {
+            background-color: #c4302b;
+        }
+
+        .telegram {
+            background-color: #0088cc;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            transition: var(--transition);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: white;
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu ul {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--secondary);
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c3e50"/></svg>') center/cover no-repeat;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Основной контент страницы */
+        main {
+            padding: 60px 0;
+        }
+
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .services-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .services-intro h2 {
+            color: var(--primary);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .services-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Стили для организаций */
+        .organization-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .organization-item {
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .organization-header {
+            background-color: var(--light);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .organization-header:hover {
+            background-color: #e0e7eb;
+        }
+
+        .organization-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .organization-content.expanded {
+            padding: 20px;
+            max-height: 1000px;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .organization-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+            padding: 10px;
+        }
+
+        .organization-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .info-item i {
+            color: var(--secondary);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        .website-link {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .website-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .logo-section {
+                justify-content: center;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-info p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-menu,
+            .social-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .organization-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .organization-section {
+                padding: 20px 15px;
+            }
+
+            .organization-header {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+
+            .organization-content {
+                padding: 0 15px;
+            }
+
+            .organization-content.expanded {
+                padding: 15px;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .info-label {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="logo.png" alt="Логотип Дворца Детей и Молодежи Золак" class="logo">
+                    <div class="logo-text">
+                        <h1>Дворец Детей и Молодежи "Золак"</h1>
+                        <p>г. Минск, пр-т Партизанский, 146</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="one-window.html" class="active">Одно окно</a></li>
+                    <li><a href="about.html">Об учреждении</a></li>
+                    <li><a href="life.html">Жизнь учреждения</a></li>
+                    <li><a href="students.html">Обучающимся</a></li>
+                    <li><a href="parents.html">Родителям</a></li>
+                    <li><a href="teachers.html">Педагогам</a></li>
+                    <li><a href="services.html">Сервисы</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="one-window.html">Одно окно</a></li>
+            <li><a href="about.html">Об учреждении</a></li>
+            <li><a href="life.html">Жизнь учреждения</a></li>
+            <li><a href="students.html">Обучающимся</a></li>
+            <li><a href="parents.html">Родителям</a></li>
+            <li><a href="teachers.html">Педагогам</a></li>
+            <li><a href="services.html">Сервисы</a></li>
+        </ul>
+    </div>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Информация о вышестоящих организациях</h2>
+            <p>Сведения о структурах, курирующих деятельность нашего учреждения</p>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="container">
+            <div class="page-content">
+                <!-- Секция вышестоящих организаций -->
+                <section class="organization-section">
+                    <div class="organization-item">
+                        <div class="organization-header">
+                            <span>Министерство образования Республики Беларусь</span>
+                            <button class="toggle-btn"><span>развернуть</span> <i
+                                    class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="organization-content">
+                            <img src="ministry_logo.png" alt="Логотип Министерства образования"
+                                class="organization-logo">
+                            <div class="organization-info">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <div class="info-label">Адрес:</div>
+                                        <div>220010, г.Минск, ул. Советская, 9</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <div class="info-label">Приемная Министра образования:</div>
+                                        <div>+375 (17) 327 47 36</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div class="info-label">Режим работы:</div>
+                                        <div>Понедельник - пятница: 9.00 - 13.00, 14.00 - 18.00</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <div class="info-label">Сайт:</div>
+                                        <div><a href="https://edu.gov.by" class="website-link"
+                                                target="_blank">https://edu.gov.by</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="organization-item">
+                        <div class="organization-header">
+                            <span>Комитет по образованию Мингорисполкома</span>
+                            <button class="toggle-btn"><span>развернуть</span> <i
+                                    class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="organization-content">
+                            <img src="committee_logo.png" alt="Логотип Комитета по образованию"
+                                class="organization-logo">
+                            <div class="organization-info">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <div class="info-label">Адрес:</div>
+                                        <div>220004, г.Минск, ул.Тимирязева, 9а</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <div class="info-label">Приёмная председателя комитета:</div>
+                                        <div>+375 (17) 347-19-60</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div class="info-label">Режим работы:</div>
+                                        <div>
+                                            <p>понедельник, вторник, среда, четверг: 8.45 - 13.00, 14.00 - 18.00</p>
+                                            <p>пятница: 8.45 - 13.00, 14.00 - 16.45</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <div class="info-label">Сайт:</div>
+                                        <div><a href="https://minsk.edu.by" class="website-link"
+                                                target="_blank">https://minsk.edu.by</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="organization-item">
+                        <div class="organization-header">
+                            <span>Управление по образованию администрации Заводского района г.Минска</span>
+                            <button class="toggle-btn"><span>развернуть</span> <i
+                                    class="fas fa-chevron-down"></i></button>
+                        </div>
+                        <div class="organization-content">
+                            <img src="district_logo.png" alt="Логотип Управления по образованию Заводского района"
+                                class="organization-logo">
+                            <div class="organization-info">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <div class="info-label">Адрес:</div>
+                                        <div>г. Минск, ул. Искалиева 12А</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <div class="info-label">Приёмная:</div>
+                                        <div>+375 (17) 275-20-00</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div class="info-label">Режим работы:</div>
+                                        <div>
+                                            <p>Понедельник-четверг: 8:45 - 13.00, 14:00 - 18:00</p>
+                                            <p>Пятница: 8:45 - 13.00, 14:00 - 16:45</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <div class="info-label">Сайт:</div>
+                                        <div><a href="http://zavue.minsk.edu.by" class="website-link"
+                                                target="_blank">http://zavue.minsk.edu.by</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <p>Дворец детей и молодежи "Золак" - учреждение дополнительного образования, предоставляющее широкий
+                        спектр образовательных услуг для детей и молодежи.</p>
+                    <div class="social-links-footer">
+                        <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Минск, пр-т Партизанский, 146</p>
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="one-window.html">Одно окно</a></li>
+                        <li><a href="about.html">Об учреждении</a></li>
+                        <li><a href="life.html">Жизнь учреждения</a></li>
+                        <li><a href="students.html">Обучающимся</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Дворец Детей и Молодежи "Золак". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const body = document.body;
+
+            // Открытие/закрытие мобильного меню
+            hamburger.addEventListener('click', function () {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                body.classList.toggle('no-scroll');
+            });
+
+            // Закрытие меню при клике на ссылку
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                });
+            });
+
+            // Закрытие меню при клике вне его области
+            document.addEventListener('click', function (e) {
+                if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                }
+            });
+
+            // Функционал кнопок развернуть/свернуть
+            const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const content = this.parentElement.nextElementSibling;
+                    const icon = this.querySelector('i');
+
+                    if (content.classList.contains('expanded')) {
+                        content.classList.remove('expanded');
+                        this.querySelector('span').textContent = 'развернуть';
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        content.classList.add('expanded');
+                        this.querySelector('span').textContent = 'свернуть';
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

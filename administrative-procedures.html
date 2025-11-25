@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Административные процедуры - Дворец Детей и Молодежи "Золак"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #777;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: var(--light);
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+        }
+
+        /* Навигация */
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .facebook {
+            background-color: #3b5998;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .vk {
+            background-color: #4c75a3;
+        }
+
+        .youtube {
+            background-color: #c4302b;
+        }
+
+        .telegram {
+            background-color: #0088cc;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            transition: var(--transition);
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: white;
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu ul {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--secondary);
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Основной контент страницы */
+        main {
+            padding: 60px 0;
+        }
+
+        .page-content {
+            padding: 40px 0;
+        }
+
+        .procedures-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .procedures-intro h2 {
+            color: var(--primary);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .procedures-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Административные процедуры */
+        .procedure-container {
+            margin-bottom: 25px;
+        }
+
+        .procedure-header {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .procedure-header:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .procedure-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .toggle-btn:hover {
+            color: var(--primary);
+        }
+
+        .toggle-btn i {
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .procedure-content {
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .procedure-content.active {
+            padding: 30px;
+            max-height: 2000px;
+        }
+
+        .procedure-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .procedure-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .procedure-label {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .procedure-label.required::after {
+            content: '*';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .procedure-value {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .procedure-value ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .procedure-value li {
+            margin-bottom: 5px;
+        }
+
+        .legal-note {
+            background-color: #fff9e6;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 25px;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .legal-note strong {
+            color: var(--primary);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .logo-section {
+                justify-content: center;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-info p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-menu,
+            .social-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .procedure-header {
+                padding: 18px 20px;
+            }
+
+            .procedure-title {
+                font-size: 1.2rem;
+            }
+
+            .procedure-content.active {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .page-header {
+                padding: 40px 0;
+            }
+
+            .page-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .procedure-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .toggle-btn {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="logo.png" alt="Логотип Дворца Детей и Молодежи Золок" class="logo">
+                    <div class="logo-text">
+                        <h1>Дворец Детей и Молодежи "Золак"</h1>
+                        <p>г. Минск, пр-т Партизанский, 146</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="one-window.html">Одно окно</a></li>
+                    <li><a href="about.html">Об учреждении</a></li>
+                    <li><a href="life.html">Жизнь учреждения</a></li>
+                    <li><a href="students.html">Обучающимся</a></li>
+                    <li><a href="parents.html">Родителям</a></li>
+                    <li><a href="teachers.html">Педагогам</a></li>
+                    <li><a href="services.html">Сервисы</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="one-window.html">Одно окно</a></li>
+            <li><a href="about.html">Об учреждении</a></li>
+            <li><a href="life.html">Жизнь учреждения</a></li>
+            <li><a href="students.html">Обучающимся</a></li>
+            <li><a href="parents.html">Родителям</a></li>
+            <li><a href="teachers.html">Педагогам</a></li>
+            <li><a href="services.html">Сервисы</a></li>
+        </ul>
+    </div>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Административные процедуры</h2>
+            <p>Перечень административных процедур, выполняемых в Дворце детей и молодежи "Золак"</p>
+        </div>
+    </section>
+
+    <!-- Основной контент страницы -->
+    <main>
+        <div class="container">
+            <section class="page-content">
+                <div class="procedures-intro">
+                    <h2>Перечень административных процедур</h2>
+                    <p>Информация о порядке выполнения административных процедур в нашем учреждении</p>
+                </div>
+
+                <!-- Процедура 1: Выдача справки о периоде работы -->
+                <div class="procedure-container">
+                    <div class="procedure-header" onclick="toggleProcedure(1)">
+                        <h3 class="procedure-title">Выдача справки о периоде работы</h3>
+                        <button class="toggle-btn">
+                            <span>развернуть</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="procedure-content" id="procedure-1">
+                        <div class="procedure-details">
+                            <div class="procedure-item">
+                                <div class="procedure-label required">Ф.И.О. специалиста, отвечающего за выполнение
+                                    процедуры и предварительное консультирование по вопросам осуществления
+                                    административной процедуры</div>
+                                <div class="procedure-value">Инспектор по кадрам, +375 17 263 93 66</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Режим работы по осуществлению административной процедуры
+                                    (приемные дни, время приема)</div>
+                                <div class="procedure-value">Понедельник - пятница, 9:00-18:00, обед с 13:00-14:00</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label required">Документы и (или) сведения, предоставляемые
+                                    гражданином для осуществления административной процедуры</div>
+                                <div class="procedure-value">
+                                    <ul>
+                                        <li>Паспорт</li>
+                                        <li>Копия трудовой книжки</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Документы и (или) сведения, запрашиваемые государственным
+                                    органом или иной организацией (граждане могут представлять эти документы
+                                    самостоятельно)</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Максимальный срок осуществления административной процедуры
+                                </div>
+                                <div class="procedure-value">5 дней со дня подачи заявления</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Срок действия справки, другого документа (решения),
+                                    выдаваемого (принимаемого) при осуществлении административной процедуры</div>
+                                <div class="procedure-value">бессрочно</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Размер платы, взимаемой за выдачу справки или другого
+                                    документа</div>
+                                <div class="procedure-value">бесплатно</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Платежные реквизиты и место внесения платы за осуществление
+                                    административной процедуры</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Нормативный правовой акт, в котором определена справка либо
+                                    иной документ</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                        </div>
+
+                        <div class="legal-note">
+                            <p><strong>* Другие документы и (или) сведения, необходимые для осуществления
+                                    административной процедуры</strong>, по запросу государственного органа
+                                (организации), в который обратился гражданин, в установленном порядке представляются
+                                государственными органами, иными организациями, к компетенции которых относится их
+                                выдача, а также могут быть представлены гражданином самостоятельно. От граждан могут
+                                быть истребованы документы, подтверждающие его полномочия, если с заявлением обращается
+                                представитель заинтересованного лица, а также иные документы в случаях, указанных в
+                                пункте 2 статьи 15 Закона Республики Беларусь «Об основах административных процедур».
+                            </p>
+                            <p>В случае полного освобождения гражданина в соответствии с законодательством от внесения
+                                платы, взимаемой при осуществлении административной процедуры, гражданин вместо
+                                документа, подтверждающего внесение платы, представляет документ, подтверждающий право
+                                на такое освобождение, а в случае частичного освобождения – помимо документа,
+                                подтверждающего внесение платы, - документ, подтверждающий право на частичное
+                                освобождение.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Процедура 2: Выдача справки о месте работы и занимаемой должности -->
+                <div class="procedure-container">
+                    <div class="procedure-header" onclick="toggleProcedure(2)">
+                        <h3 class="procedure-title">Выдача справки о месте работы и занимаемой должности</h3>
+                        <button class="toggle-btn">
+                            <span>развернуть</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="procedure-content" id="procedure-2">
+                        <div class="procedure-details">
+                            <div class="procedure-item">
+                                <div class="procedure-label required">Ф.И.О. специалиста, отвечающего за выполнение
+                                    процедуры и предварительное консультирование по вопросам осуществления
+                                    административной процедуры</div>
+                                <div class="procedure-value">Инспектор по кадрам, +375 17 263 93 66</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Режим работы по осуществлению административной процедуры
+                                    (приемные дни, время приема)</div>
+                                <div class="procedure-value">Понедельник - пятница, 9:00-18:00, обед с 13:00-14:00</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label required">Документы и (или) сведения, предоставляемые
+                                    гражданином для осуществления административной процедуры</div>
+                                <div class="procedure-value">
+                                    <ul>
+                                        <li>Паспорт</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Документы и (или) сведения, запрашиваемые государственным
+                                    органом или иной организацией (граждане могут представлять эти документы
+                                    самостоятельно)</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Максимальный срок осуществления административной процедуры
+                                </div>
+                                <div class="procedure-value">5 дней со дня подачи заявления</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Срок действия справки, другого документа (решения),
+                                    выдаваемого (принимаемого) при осуществлении административной процедуры</div>
+                                <div class="procedure-value">бессрочно</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Размер платы, взимаемой за выдачу справки или другого
+                                    документа</div>
+                                <div class="procedure-value">бесплатно</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Платежные реквизиты и место внесения платы за осуществление
+                                    административной процедуры</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                            <div class="procedure-item">
+                                <div class="procedure-label">Нормативный правовой акт, в котором определена справка либо
+                                    иной документ</div>
+                                <div class="procedure-value">-</div>
+                            </div>
+                        </div>
+
+                        <div class="legal-note">
+                            <p><strong>* Другие документы и (или) сведения, необходимые для осуществления
+                                    административной процедуры</strong>, по запросу государственного органа
+                                (организации), в который обратился гражданин, в установленном порядке представляются
+                                государственными органами, иными организациями, к компетенции которых относится их
+                                выдача, а также могут быть представлены гражданином самостоятельно.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Минск, пр-т Партизанский, 146</p>
+                    <p><i class="fas fa-phone"></i> +375(17)258-22-04</p>
+                    <p><i class="fas fa-envelope"></i> zolak@minskedu.gov.by</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="one-window.html">Одно окно</a></li>
+                        <li><a href="about.html">Об учреждении</a></li>
+                        <li><a href="life.html">Жизнь учреждения</a></li>
+                        <li><a href="students.html">Обучающимся</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Мы в соцсетях</h3>
+                    <div class="social-links-footer">
+                        <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link vk"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Дворец Детей и Молодежи "Золак". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const body = document.body;
+
+            // Открытие/закрытие мобильного меню
+            hamburger.addEventListener('click', function () {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                body.classList.toggle('no-scroll');
+            });
+
+            // Закрытие меню при клике на ссылку
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                });
+            });
+
+            // Закрытие меню при клике вне его области
+            document.addEventListener('click', function (e) {
+                if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                }
+            });
+        });
+
+        // Функция для развертывания/свертывания административных процедур
+        function toggleProcedure(procedureNumber) {
+            const content = document.getElementById(`procedure-${procedureNumber}`);
+            const button = content.previousElementSibling.querySelector('.toggle-btn');
+            const icon = button.querySelector('i');
+
+            content.classList.toggle('active');
+
+            if (content.classList.contains('active')) {
+                button.innerHTML = '<span>свернуть</span><i class="fas fa-chevron-up"></i>';
+            } else {
+                button.innerHTML = '<span>развернуть</span><i class="fas fa-chevron-down"></i>';
+            }
+        }
+    </script>
+</body>
+
+</html>
